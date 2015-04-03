@@ -20,4 +20,38 @@
 
 **Drop Table**
 
-> DROP TABLE [IF EXISTS] table_name;
+DROP TABLE [IF EXISTS] table_name;
+
+**Describe Table**
+
+DESC <table_name>;
+
+SHOW TABLES;
+
+SHOW PARTITIONS <table_name>;
+
+**Job操作**
+
+通过Job提交任务
+
+> run job <jobname>  [cron(expression)] [Parameters(name:value [,])]
+
+查看jobs
+
+list jobs;
+
+show job <jobname> [from 2012-11-01] [to 2012-11-01] ;
+
+**资源操作**
+
+添加资源
+
+> add file <local_file> [as alias] [comment 'cmt'][-f];
+> add archive <local_file> [as alias] [comment 'cmt'][-f];
+> add table <table_name> [partition <(spec)>] [as alias] [comment 'cmt'][-f];
+> add jar <local_file.jar> [comment 'cmt'][-f];
+> add py <local_file.py> [comment 'cmt'][-f];
+
+删除资源
+
+DROP RESOURCE <resource_name>;
