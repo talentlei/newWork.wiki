@@ -18,6 +18,8 @@
 >  total_price   DOUBLE)
 > PARTITIONED BY (sale_date STRING,region STRING);    --如果没有同名表存在，创建一张分区表sale_detail
 
+通过CREATE TABLE ... AS SELECT ... 语句创建的表不会复制分区属性，只会把源表的分区列作为目标表的一般列处理,**分区的字段也是属性**
+
 **Drop Table**
 
 DROP TABLE [IF EXISTS] table_name;
@@ -79,3 +81,19 @@ CREATE FUNCTION test_lower AS 'org.alidata.odps.udf.examples.Lower'
 export <projectname> <local_path>;
 
 show flags;
+
+**创建视图**
+
+> CREATE [OR REPLACE] VIEW [IF NOT EXISTS] view_name
+>  [(col_name [COMMENT col_comment], ...)]
+>  [COMMENT view_comment]
+>  [AS select_statement]
+
+**添加分区**
+
+> ALTER TABLE table_name ADD [IF NOT EXISTS] PARTITION partition_spec
+
+> partition_spec:
+>  : (partition_col1 = partition_col_value1, partition_col2 = partiton_col_value2, ...)
+
+INSERT INTO与INSERT OVERWRITE的区别是，INSERT INTO会向表或表的分区中追加数据，而INSERT OVERWRITE则会在向表或分区中插入数据前清空表中的原有数据
