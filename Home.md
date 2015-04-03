@@ -55,3 +55,27 @@ show job <jobname> [from 2012-11-01] [to 2012-11-01] ;
 删除资源
 
 DROP RESOURCE <resource_name>;
+
+**函数操作**
+
+注册函数
+
+CREATE FUNCTION <function_name> AS <package_to_class> USING <resource_list>;
+
+说明：
+
+function_name：UDF函数名，这个名字就是SQL中引用该函数所使用的名字。
+package_to_class：如果是java UDF，这个名字就是从顶层包名一直到实现UDF类名的fully qualified class name。如果是python UDF，这个名字就是python脚本名.类名。这个名字必须用引号引起来。
+resource_list：UDF所用到的资源列表，这个里面必须包括UDF代码所在的资源。如果用户代码中通过distributed cache接口读取资源文件，这个列表中还得包括udf所读取的资源文件列表。资源列表由多个资源名>组成，资源名之间由逗号(”,”)分隔。资源列表必须用引号引起来。
+使用示例：假设Java UDF类org.alidata.odps.udf.examples.Lower在my_lower.jar中，创建函数my_lower：
+
+CREATE FUNCTION test_lower AS 'org.alidata.odps.udf.examples.Lower'
+    USING 'my_lower.jar';
+
+**Set**
+
+**导出project meta**
+
+export <projectname> <local_path>;
+
+show flags;
