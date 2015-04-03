@@ -97,3 +97,5 @@ show flags;
 >  : (partition_col1 = partition_col_value1, partition_col2 = partiton_col_value2, ...)
 
 INSERT INTO与INSERT OVERWRITE的区别是，INSERT INTO会向表或表的分区中追加数据，而INSERT OVERWRITE则会在向表或分区中插入数据前清空表中的原有数据
+
+需要注意的是，在进行INSERT更新数据操作时，源表与目标表的对应关系依赖于在SELECT子句中列的顺序，而不是表与表之间列名的对应关系，下面的SQL语句仍然是合法的：
